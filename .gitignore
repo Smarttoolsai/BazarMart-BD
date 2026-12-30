@@ -1,0 +1,14 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+data/migration/
+data/backups/
+.playwright-cli/
+public/assets/aistudio/Screenshot_*
+public/assets/aistudio/Paste_*
+

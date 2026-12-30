@@ -1,0 +1,15 @@
+/.netlify/functions/* /.netlify/functions/:splat 200
+/api/v2/health /.netlify/functions/health 200
+/api/v2/pricing/quote /.netlify/functions/pricing-quote 200
+/api/v2/orders/cancel /.netlify/functions/orders-cancel 200
+/api/v2/orders/return /.netlify/functions/orders-return 200
+/api/v2/orders /.netlify/functions/orders 200
+/api/v2/admin/suppliers/status /.netlify/functions/admin-suppliers-status 200
+/sitemap.xml /.netlify/functions/sitemap 200!
+/merchant-feed.xml /.netlify/functions/merchant-feed 200!
+/assets/* /assets/:splat 200
+/src/assets/* /src/assets/:splat 200
+/robots.txt /robots.txt 200
+/google3319a66ccc325155.html /google3319a66ccc325155.html 200
+/ /.netlify/functions/seo-page 200!
+/* /.netlify/functions/seo-page 200

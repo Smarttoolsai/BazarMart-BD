@@ -1,0 +1,109 @@
+# BazarMart BD — Netlify Hosting Configuration
+# Keeps initial-HTML SEO rendering, authoritative dynamic sitemap, API routing, and security headers intact.
+# Note: Production-sensitive backend features (checkout, supplier sync, merchant feed) remain disabled by default.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+  included_files = ["dist/index.html", "firebase-applet-config.json"]
+
+# Ensure Netlify Functions and /api/v2 routes are NEVER swallowed by HTML routing.
+[[redirects]]
+  from = "/.netlify/functions/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/api/v2/health"
+  to = "/.netlify/functions/health"
+  status = 200
+
+[[redirects]]
+  from = "/api/v2/pricing/quote"
+  to = "/.netlify/functions/pricing-quote"
+  status = 200
+
+[[redirects]]
+  from = "/api/v2/orders/cancel"
+  to = "/.netlify/functions/orders-cancel"
+  status = 200
+
+[[redirects]]
+  from = "/api/v2/orders/return"
+  to = "/.netlify/functions/orders-return"
+  status = 200
+
+[[redirects]]
+  from = "/api/v2/orders"
+  to = "/.netlify/functions/orders"
+  status = 200
+
+[[redirects]]
+  from = "/api/v2/admin/suppliers/status"
+  to = "/.netlify/functions/admin-suppliers-status"
+  status = 200
+
+# Single authoritative production sitemap endpoint (static public/sitemap.xml removed to prevent shadowing).
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "/.netlify/functions/sitemap"
+  status = 200
+  force = true
+
+# Optional Merchant Center product feed preparation (disabled by default: returns 503 FEATURE_DISABLED).
+[[redirects]]
+  from = "/merchant-feed.xml"
+  to = "/.netlify/functions/merchant-feed"
+  status = 200
+  force = true
+
+# Serve static assets directly from CDN.
+[[redirects]]
+  from = "/assets/*"
+  to = "/assets/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/src/assets/*"
+  to = "/src/assets/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/robots.txt"
+  to = "/robots.txt"
+  status = 200
+
+[[redirects]]
+  from = "/google3319a66ccc325155.html"
+  to = "/google3319a66ccc325155.html"
+  status = 200
+
+# Initial-HTML SEO rendering for homepage and all dynamic/unknown routes (accurate 200/301/404/503).
+[[redirects]]
+  from = "/"
+  to = "/.netlify/functions/seo-page"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/.netlify/functions/seo-page"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Cross-Origin-Opener-Policy = "same-origin-allow-popups"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
